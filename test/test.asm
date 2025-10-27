@@ -13,7 +13,7 @@ _start:
     syscall
 
     cmp rdi,1
-    jne ret_1
+    je ret_1
     mov rdi, 0      ; code 0
     jmp exec
 ret_1:
