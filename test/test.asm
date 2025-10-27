@@ -13,8 +13,8 @@ _start:
     syscall
         
     cmp rsi,rdi        
-    mov rax, 60     ; exit
-    mov rdi, 1      ; code 0
+    mov rax, 60     ; system call exit
+    mov rdi, 0      ; exit code 0
     syscall
 
     ; nasm -g -f elf64 test.asm -o test.o
