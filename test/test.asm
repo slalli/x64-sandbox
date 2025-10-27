@@ -11,6 +11,10 @@ _start:
     mov rsi, msg    ; string pointer
     mov rdx, len    ; string length
     syscall
+        
+    cmp rsi,rdi        
+    mov rax, 60     ; system call exit
+    mov rdi, 0      ; exit code 0
 
     cmp rdi,1
     je ret_1
