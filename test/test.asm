@@ -12,11 +12,15 @@ _start:
     mov rdx, len    ; string length
     syscall
         
-    cmp rsi,rdi        
+    cmp rsi,rdi     
+    jne ret_1   
     mov rax, 60     ; exit
-    mov rdi, 1      ; code 0
+    mov rdi, 0      ; code 0
+    jmp exec
+ret_1
+    mov rdi,1
+exec    
     syscall
 
-    ; nasm -g -f elf64 test.asm -o test.o
-    ; ld test.o -o test
+    ; nasm -g -f elf64 test.asm -o test.o && ld test.o -o test
 
