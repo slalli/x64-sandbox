@@ -1,5 +1,5 @@
 section .data
-msg db "Hello Stef",0xA,0xA
+msg db "Hello Stefano",0xA,0xA
 len equ $ - msg                 ; get offset = length
 
 section .text
@@ -12,6 +12,11 @@ _start:
     mov rdx, len    ; string length
     syscall
         
+    cmp rsi,rdi        
     mov rax, 60     ; exit
     mov rdi, 1      ; code 0
     syscall
+
+    ; nasm -g -f elf64 test.asm -o test.o
+    ; ld test.o -o test
+
