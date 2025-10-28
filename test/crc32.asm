@@ -8,7 +8,7 @@ section .text
 _start:
     mov rsi, 0          ; offset
     or eax, -1          ; initial value
-    ;mov eax, 0          ; initial value
+
 loop:
     mov cl, [msg + rsi] ; char in cl
     cmp cl,0
